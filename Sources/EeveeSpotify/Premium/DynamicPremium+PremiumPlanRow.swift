@@ -2,7 +2,7 @@ import Foundation
 
 func getPremiumPlanBadge() throws -> Data {
     let badge = YourPremiumBadge.with {
-        $0.name = "Nigga"
+        $0.name = "Yaso"
         $0.version = 2
         $0.colorCode = "#FFD2D7"
     }
