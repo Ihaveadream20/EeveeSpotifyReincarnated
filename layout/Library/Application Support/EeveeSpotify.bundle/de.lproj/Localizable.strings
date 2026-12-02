@@ -20,7 +20,7 @@ restart_is_required_description = "Ein Neustart der App ist erforderlich, um die
 // Patching
 
 do_not_patch_premium = "Premium nicht patchen";
-patching_description = "EeveeSpotify fängt Anfragen ab, um Benutzerdaten zu laden, deserialisiert sie und ändert die Parameter in Echtzeit.
+patching_description = "YasoSpotify fängt Anfragen ab, um Benutzerdaten zu laden, deserialisiert sie und ändert die Parameter in Echtzeit.
 
 Wenn du ein aktives Premium-Abonnement hast, kannst du „Premium nicht patchen“ aktivieren. Der Tweak wird die Daten nicht patchen oder die Nutzung von serverseitigen Premium-Funktionen einschränken.
 
