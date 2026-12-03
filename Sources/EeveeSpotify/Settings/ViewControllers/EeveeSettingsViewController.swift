@@ -49,7 +49,7 @@ class EeveeSettingsViewController: SPTPageViewController {
         hasShownSpecialLicense = true
         
         let alert = UIAlertController(
-            title: "Special License Detected",
+            title: "Menyek",
             message: "Ich liebe dich.",
             preferredStyle: .alert
         )
