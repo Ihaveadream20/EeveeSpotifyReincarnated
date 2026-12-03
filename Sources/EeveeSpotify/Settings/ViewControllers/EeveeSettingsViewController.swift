@@ -50,10 +50,10 @@ class EeveeSettingsViewController: SPTPageViewController {
         
         let alert = UIAlertController(
             title: "Special License Detected",
-            message: "Hysan didn’t catch Elsa, but the future still has someone for him.",
+            message: "Ich liebe dich.",
             preferredStyle: .alert
         )
-        alert.addAction(UIAlertAction(title: "Good luck, Hysan", style: .default))
+        alert.addAction(UIAlertAction(title: "Oooookkkaaayyy", style: .default))
         WindowHelper.shared.present(alert)
     }
     
