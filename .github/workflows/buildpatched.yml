@@ -75,7 +75,7 @@ jobs:
           THEOS_PACKAGE_SCHEME=rootless make package FINALPACKAGE=1
           DEB_PATH=$(find packages -name "com.eevee.spotify_*.deb" | head -1)
           [ -n "$DEB_PATH" ] || { echo "deb not produced" >&2; exit 1; }
-          echo "DEB_PATH=$DEB_PATH"   >> $GITHUB_ENV
+          echo "DEB_PATH=$DEB_PATH" >> $GITHUB_ENV
           echo "DEB_NAME=$(basename "$DEB_PATH")" >> $GITHUB_ENV
 
       - name: Upload .deb artifact
@@ -125,18 +125,31 @@ jobs:
           BUNDLE_SRC=$(find "$DEB_EXTRACT" -type d -name 'EeveeSpotify.bundle' | head -1)
           FRAMEWORK_SRC=$(find "$DEB_EXTRACT" -type d -name 'EeveeSwiftProtobuf.framework' | head -1)
 
-          SPOT_VERSION=$(unzip -p ${{ github.workspace }}/spotify.ipa 'Payload/Spotify.app/Info.plist' \
+          SPOT_VERSION=$(unzip -p "${{ github.workspace }}/spotify.ipa" 'Payload/Spotify.app/Info.plist' \
               | plutil -extract CFBundleShortVersionString raw - 2>/dev/null || echo "unknown")
           EEVEE_VERSION=$(grep -E '^Version:' control | awk '{print $2}')
           OUT="Outputs/IPAS/EeveeSpotify-${EEVEE_VERSION}-${SPOT_VERSION}.ipa"
 
           INJECT=("$DYLIB_SRC")
           [ -n "$FRAMEWORK_SRC" ] && INJECT+=("$FRAMEWORK_SRC")
-          [ -n "$BUNDLE_SRC" ]    && INJECT+=("$BUNDLE_SRC")
+          [ -n "$BUNDLE_SRC" ] && INJECT+=("$BUNDLE_SRC")
 
-          cyan -i ${{ github.workspace }}/spotify.ipa -o "$OUT" \
+          cyan -i "${{ github.workspace }}/spotify.ipa" -o "$OUT" \
                -f "${INJECT[@]}" -c 9 -m 15.0 -du
           echo "OUT_IPA=$OUT" >> $GITHUB_ENV
+
+      - name: Inspect IPA before ipapatch
+        if: ${{ inputs.ipa_url != '' }}
+        run: |
+          echo "Checking WidgetExtension entries..."
+          unzip -l "$OUT_IPA" | grep -i "WidgetExtension" || true
+
+          echo "Checking zxPluginsInject references..."
+          unzip -p "$OUT_IPA" 'Payload/Spotify.app/PlugIns/WidgetExtension.appex/WidgetExtension' \
+            | strings | grep -i "zxPluginsInject" || true
+
+          echo "Checking all IPA paths for zxPluginsInject..."
+          unzip -l "$OUT_IPA" | grep -i "zxPluginsInject" || true
 
       - name: LC-inject zxPluginsInject (ipapatch)
         if: ${{ inputs.ipa_url != '' }}
