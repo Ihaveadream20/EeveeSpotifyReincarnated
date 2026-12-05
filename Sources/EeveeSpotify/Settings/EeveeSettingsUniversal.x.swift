@@ -102,7 +102,7 @@ class UniversalProfileSettingsSectionHook: ClassHook<NSObject> {
 // MARK: - Global Helper to avoid Orion Hooking Issues with setupEeveeButton
 // This logic is moved outside the ClassHook so Orion doesn't try to find it as an Obj-C method on the target class.
 func injectEeveeButton(into target: UIViewController) {
-    eeveeLog("[EeveeSpotify] injectEeveeButton called for \(String(describing: type(of: target)))")
+    eeveeLog("[YasoSpotify] injectEeveeButton called for \(String(describing: type(of: target)))")
     
     // Check if the button already exists in rightBarButtonItems
     if let rightItems = target.navigationItem.rightBarButtonItems {
@@ -112,7 +112,7 @@ func injectEeveeButton(into target: UIViewController) {
         }
     }
 
-    eeveeLog("[EeveeSpotify] Creating and injecting button...")
+    eeveeLog("[YasoSpotify] Creating and injecting button...")
     
     // Use system image to guarantee visibility and avoid crashes
     let image = UIImage(systemName: "gearshape.fill") ?? UIImage()
@@ -458,7 +458,7 @@ class SettingsNavigationStackHook: ClassHook<UINavigationController> {
             }
             
             // Check class name
-            if className.contains("Settings") && !className.contains("Eevee") {
+            if className.contains("Settings") && !className.contains("Yaso") {
                 eeveeLog("[EeveeSpotify] Detected Settings via Class Name: \(className)")
                 injectEeveeButton(into: targetVC)
                 return
