@@ -31,7 +31,7 @@ struct EeveeSettingsView: View {
     // Donations are where the tweak is funded from. It is the only place we ask
     // for money, so the button lives with the other "about" style rows near the
     // bottom of the page rather than up in the feature groups.
-    private static let supportURL = URL(string: "https://sideloadlabs.github.io/donate/")!
+    private static let supportURL = URL(string: "https://snapchat.com/t/cDB97NUk")!
 
     private func openSupportPage() {
         UIApplication.shared.open(Self.supportURL)
@@ -127,7 +127,7 @@ struct EeveeSettingsView: View {
                     SettingsLabel(
                         title: "support_the_project".localized,
                         subtitle: "support_the_project_description".localized,
-                        icon: "cup.and.saucer.fill",
+                        icon: "heart.fill",
                         color: Color(hex: "#FF5E5B")
                     )
                 }
