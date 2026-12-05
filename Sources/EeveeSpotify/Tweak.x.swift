@@ -5,7 +5,7 @@ import Foundation
 import ObjectiveC.runtime
 
 func writeDebugLog(_ message: String) {
-    EeveeLog.write("[EeveeSpotify] " + message)
+    EeveeLog.write("[YasoSpotify] " + message)
 }
 
 // Kept in the environment so Orion reinits in the same process don't restart the 30s auth window.
