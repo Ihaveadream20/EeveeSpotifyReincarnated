@@ -119,8 +119,8 @@ payment_notice = "EeveeSpotify wendet Patches an, um bestimmte Premium-Funktione
  
 
 // Support the Project, links to Ko-fi in EeveeSettingsView
-support_the_project = "Projekt unterstützen";
-support_the_project_description = "Deine Beiträge halten dieses Tweaks aktuell und helfen dabei, Hysan einen Mut-Trank für Elsa zu kaufen.";
+support_the_project = "Ayip sag danke";
+support_the_project_description = "Ich schwöre es reicht nur eine naricht.";
 
 // Settings overhaul: flags, Liquid Glass, player, features, Spicy Lyrics, debug logging
 flags = "Flags";
