@@ -198,7 +198,7 @@ struct EeveeSpotify: Tweak {
     static var hookTarget: VersionHookTarget {
         let version = spotifyVersion
         
-        eeveeLog("[EeveeSpotify] Detected Spotify version: \(version)")
+        eeveeLog("[YasoSpotify] Detected Spotify version: \(version)")
         
         return VersionHookTarget.forSpotifyVersion(version)
     }
